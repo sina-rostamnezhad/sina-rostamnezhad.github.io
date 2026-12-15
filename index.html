@@ -36,4 +36,31 @@
 <li><a class="title" href="projects/fluids-obstruction.html">Cylindrical obstruction for a fluids experiment</a> <span class="status status-in-progress">In progress</span><p class="meta">Started <time datetime="2026-10">October 2026</time></p><p>Fusion 360 design. The mini-model was printed in PLA. The final print is planned in resin.</p></li>
 
 </ul>
-<footer>Contact: <a href="mailto:sinarostamnezhad9@gmail.com">sinarostamnezhad9@gmail.com</a></footer></div></body></html>
+<footer>Contact: <a href="mailto:sinarostamnezhad9@gmail.com">sinarostamnezhad9@gmail.com</a></footer></div>
+<script>
+// Gradual smooth scroll for in-page links (e.g. the Education nav link).
+document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    var id = link.getAttribute('href');
+    var target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    var start = window.scrollY;
+    var end = target.getBoundingClientRect().top + start - 16;
+    var distance = end - start;
+    var duration = 1400;
+    var t0 = null;
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min((now - t0) / duration, 1);
+      window.scrollTo(0, start + distance * ease(p));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, end); }
+    else { requestAnimationFrame(step); }
+    history.replaceState(null, '', id);
+  });
+});
+</script>
+</body></html>
