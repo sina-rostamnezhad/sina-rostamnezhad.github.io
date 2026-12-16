@@ -40,3 +40,4 @@ footer{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);color:v
 .status-complete{color:#1a7f37;border-color:#2da44e}
 .status-planned{color:var(--muted)}
 @media (prefers-color-scheme:dark){.status-in-progress{color:#d29922;border-color:#9e6a03}.status-complete{color:#3fb950;border-color:#238636}}
+@media (max-width:600px){.fig-row{flex-direction:column;gap:0}}
