@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damping and PD Control in MATLAB | Sina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.plot { margin: 1.25rem 0 1.75rem; }
+.plot img { width: 100%; margin: 0 0 .5rem; }
+.plot figcaption { margin: 0; }
+</style>
+</head><body><div class="wrap">
+<nav><a class="name" href="../index.html">Home</a>
+<a href="../projects.html" aria-current="page">Projects</a>
+<a href="../index.html#education">Education</a>
+<a href="../about.html">About</a>
+<a href="../resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+<p class="meta"><a href="../projects.html">Projects</a> / <time datetime="2026-05">Spring 2026</time> <span class="status status-complete">Completed</span></p>
+<h1>Damping and PD control in MATLAB</h1>
+<p class="lead">I modeled a mass on a spring to see how damping changes its motion, then tuned a controller to bring it back to rest without oscillating.</p>
+<h2>Goal</h2>
+<p>Why does a mass on a spring sometimes bounce back and forth, and sometimes return to rest without overshooting? I wanted to see what the eigenvalues could tell me before I simulated the motion.</p>
+<h2>Approach</h2>
+<p>I built a state-space model using displacement and velocity as the two states. I held the mass at 2 kg and the spring stiffness at 10 N/m, then swept the damping coefficient <i>b</i> from 0 to 20 N&middot;s/m. I used MATLAB's <code>eig</code> to find the eigenvalues and <code>ode45</code> to simulate the response to a 0.1 m displacement from rest.</p>
+<h2>What the eigenvalues show</h2>
+<p>With no damping, the eigenvalues are purely imaginary and the motion keeps oscillating. Adding damping moves them into the left half of the plane, so the oscillations die out. At about 8.94 N&middot;s/m, they meet on the real axis: critical damping. Past that point the poles split, and the one that moves back toward zero makes the response slower.</p>
+<figure class="plot"><a href="matlab-damping/eigenvalue-map.png"><img src="matlab-damping/eigenvalue-map.png" width="1120" height="674" alt="Eigenvalue pairs move from the imaginary axis along two arcs, meet on the negative real axis, and split into two real branches. The color scale shows the damping coefficient from 0 to 20."></a><figcaption>Each color corresponds to a damping coefficient. The two arcs meet near &minus;2.24 on the real axis. The course staff provided the colormap helper.</figcaption></figure>
+<figure class="plot"><a href="matlab-damping/damping-response.png"><img src="matlab-damping/damping-response.png" width="1120" height="674" alt="Both curves start at 0.1 meters and cross zero repeatedly. The lightly damped blue curve has shrinking peaks, while the undamped orange curve keeps its amplitude."></a><figcaption>With no damping (orange), the oscillations keep their amplitude. With <i>b</i> = 0.5 N&middot;s/m (blue), they shrink over time. Neither case uses a controller.</figcaption></figure>
+<h2>Results: tuning the controller</h2>
+<p>I added proportional feedback on displacement and derivative feedback on velocity. With the proportional gain fixed at 40 N/m, I set the characteristic equation's discriminant to zero and solved for a derivative gain of 19.5 N&middot;s/m. That gave me a critically damped response: the fastest return without overshoot for this model and starting condition.</p>
+<figure class="plot"><a href="matlab-damping/pd-response.png"><img src="matlab-damping/pd-response.png" width="1120" height="674" alt="The red controlled response falls to zero without crossing it. The blue uncontrolled response overshoots and continues to oscillate with smaller peaks."></a><figcaption>Both simulations start 0.1 m from equilibrium. The controlled case (red) returns to zero without overshoot, while the uncontrolled case (blue) keeps oscillating as it settles.</figcaption></figure>
+<h2>MATLAB script</h2>
+<p><a href="matlab-damping/mass-spring-damper.m" download>Download the MATLAB script (.m)</a>. The script uses Symbolic Math Toolbox.</p>
+<p class="meta">MATLAB class project &middot; Simulation only</p>
+</div></body></html>
