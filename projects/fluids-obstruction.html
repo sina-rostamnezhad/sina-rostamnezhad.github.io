@@ -25,28 +25,32 @@
 <a href="../resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
 <p class="meta"><a href="../projects.html">Projects</a> / Started <time datetime="2026-10">October 2026</time></p>
 <h1>Cylindrical obstruction for a fluids experiment</h1>
-<p class="lead">A cylinder designed in Fusion 360. A mini-model  printed in PLA and a final print is planned in resin.</p>
-<h2>Goal</h2><p>Create an obstruction to sit upstream from a foil and induce vortices as the freestream flow interacts with the cylinder. The cylinder needed an opening so that a D-profile rod could be placed through it.</p>
-<h2>Approach</h2><p>I related the cylinder's outer diameter to the span of our lab's foil. My school's 3D printers won't fit the entire cylinder in one print, so I made two sections that were connected with a peg and socket joint.</p>
+<p class="lead">I designed a cylinder in Fusion 360 to create a wake upstream of a hydrofoil in our lab. I printed a small version in PLA and revised the CAD for a full-size resin print.</p>
+<h2>Problem</h2>
+<p>The cylinder sits upstream of the foil so the foil sees the cylinder's wake instead of just the incoming flow. As flow moves past the cylinder, vortices can shed from alternating sides and travel downstream. The part also needed to fit over a D-profile rod already used in the setup.</p>
+<h2>Approach</h2>
+<p>I used the span of our lab's foil to size the cylinder's outer diameter and shaped the center opening to match the rod. The whole cylinder wouldn't fit on our printers, so I split it into two pieces that line up with a peg-and-socket joint. I printed both pieces at a smaller scale in PLA before moving on to the full-size design.</p>
 <div class="fig-row">
-<figure><img src="../obstruction-together.jpeg" alt="Mini-model of the obstruction"><figcaption>Initial design of cylinder in PLA.</figcaption></figure>
-<figure><img src="../obstruction-assembled.jpeg" alt="Assembled green cylinder mini-model"><figcaption>Assembled cylinder</figcaption></figure>
+<figure><img src="../obstruction-together.jpeg" alt="Mini-model of the obstruction"><figcaption>The two pieces of the PLA mini-model.</figcaption></figure>
+<figure><img src="../obstruction-assembled.jpeg" alt="Assembled green cylinder mini-model"><figcaption>The two pieces joined together.</figcaption></figure>
 </div>
-<h2>Revisions</h2>
+<h2>Design revisions</h2>
+<p>I wanted the full-size part to use less resin without changing its outside shape. I kept the two-piece design and changed what was inside each piece:</p>
 <ul class="cad-revisions">
-<li><strong>Internal supports.</strong> I hollowed out the two pieces and added X-shaped ribs to reduce total material used for the final print.</li>
-<li><strong>Airflow during printing.</strong> I added four 2 mm holes around the center opening of each piece for airflow during printing.</li>
-<li><strong>Print shrinkage allowance.</strong> I offset the D-shaped profile by 0.010 in (0.254 mm) to factor in shrinkage during printing.</li>
+<li><strong>Internal supports.</strong> I hollowed out both pieces and added X-shaped ribs so I could keep some internal support without printing a solid cylinder.</li>
+<li><strong>Airflow during printing.</strong> I added four 2 mm holes around the center opening of each piece so air can move through the hollow sections during printing.</li>
+<li><strong>Fit on the rod.</strong> I offset the D-shaped opening by 0.010 in (0.254 mm) to leave room for print shrinkage. I'll check the fit on the full-size print.</li>
 </ul>
 <div class="cad-gallery">
 <figure><a href="obstruction-x-ribs.png"><img src="obstruction-x-ribs.png" alt="Perspective of the two hollow cylinder pieces showing ribs around each center opening" width="1450" height="1144"></a><figcaption>The two cylinder pieces with X-shaped internal ribs.</figcaption></figure>
 <figure><a href="obstruction-airflow-holes.png"><img src="obstruction-airflow-holes.png" alt="Top view showing four small holes around the D-shaped center opening on each cylinder piece" width="1450" height="1144"></a><figcaption>Four 2 mm airflow holes around each center opening.</figcaption></figure>
 <figure class="cad-wide" style="max-width: 341px"><a href="obstruction-assembly.jpg"><img src="obstruction-assembly.jpg" alt="CAD view of the full obstruction assembly" width="341" height="600"></a><figcaption>Full assembly in CAD.</figcaption></figure>
 </div>
-<h2>Results</h2><p>I'm currently waiting to make the final version of the cylinder and collect data.</p>
-<h2>Continued Work</h2>
-<h3 class="cad-subheading">Simulating flow past a cylinder</h3>
-<p>I plan to simulate flow past a cylinder and compare the wake with published results.</p>
-<h3 class="cad-subheading">Testing the obstruction</h3>
-<p>I'd like to try varying cylinder diameters and materials to see how that impacts the vortices that shed from the cylinder.</p>
+<h2>Results so far</h2>
+<p>The two PLA pieces fit together at small scale. I have the updated CAD for the full-size print, but I haven't printed the resin version or collected flow data yet.</p>
+<h2>Next steps</h2>
+<h3 class="cad-subheading">Simulate the wake</h3>
+<p>I plan to start with flow past a cylinder on its own at a Reynolds number of 100. I'll look at how the vortices form behind the cylinder and compare the wake with published results.</p>
+<h3 class="cad-subheading">Test the printed part</h3>
+<p>Once the full-size cylinder is printed, I'll check the fit and collect data. I'd like to change the cylinder diameter and material in separate tests to see how each affects the wake.</p>
 </div></body></html>
