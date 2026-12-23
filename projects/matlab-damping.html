@@ -17,7 +17,7 @@
 <a href="../resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
 <p class="meta"><a href="../projects.html">Projects</a> / <time datetime="2026-05">Spring 2026</time> <span class="status status-complete">Completed</span></p>
 <h1>Damping and PD control in MATLAB</h1>
-<p class="lead">I modeled a mass, spring, and damper in MATLAB, then added a proportional-derivative (PD) controller to bring the mass back to rest without oscillating.</p>
+<p class="lead">I modeled a mass on a spring in MATLAB to see how damping changes its motion. Then I tuned a proportional-derivative (PD) controller so the mass returned to equilibrium without overshooting.</p>
 <h2>Goal</h2>
 <p>I wanted to see how much damping it takes to stop a spring from oscillating back and forth. I started without a controller, then added one to see how fast I could get the mass to settle.</p>
 <h2>Approach</h2>
@@ -27,7 +27,7 @@
 <figure class="plot"><a href="matlab-damping/eigenvalue-map.png"><img src="matlab-damping/eigenvalue-map.png" width="1120" height="674" alt="Eigenvalue pairs move from the imaginary axis along two arcs, meet on the negative real axis, and split into two real branches. The color scale shows the damping coefficient from 0 to 20."></a><figcaption>Each color corresponds to a damping coefficient. The two arcs meet near &minus;2.24 on the real axis. The course staff provided the colormap helper.</figcaption></figure>
 <figure class="plot"><a href="matlab-damping/damping-response.png"><img src="matlab-damping/damping-response.png" width="1120" height="674" alt="Both curves start at 0.1 meters and cross zero repeatedly. The lightly damped blue curve has shrinking peaks, while the undamped orange curve keeps its amplitude."></a><figcaption>With no damping (orange), the oscillations keep their amplitude. With <i>b</i> = 0.5 N&middot;s/m (blue), they shrink over time. Neither case uses a controller.</figcaption></figure>
 <h2>Results: tuning the controller</h2>
-<p>I used proportional feedback to respond to how far the mass was from equilibrium and derivative feedback to respond to how fast it was moving. I set the proportional gain to 40 N/m and solved for the derivative gain that would make the two roots equal. At 19.5 N&middot;s/m, the controlled mass returned to rest without overshooting. The same system without the controller kept crossing zero as it settled.</p>
+<p>I tuned the derivative gain to make the two roots equal. In the simulation, the controlled mass returned to equilibrium without overshooting. Without the controller, the lightly damped system oscillated as it settled.</p>
 <figure class="plot"><a href="matlab-damping/pd-response.png"><img src="matlab-damping/pd-response.png" width="1120" height="674" alt="The red controlled response falls to zero without crossing it. The blue uncontrolled response overshoots and continues to oscillate with smaller peaks."></a><figcaption>Both simulations start 0.1 m from equilibrium. The controlled case (red) returns to zero without overshoot, while the uncontrolled case (blue) keeps oscillating as it settles.</figcaption></figure>
 <h2>MATLAB script</h2>
 <p><a href="matlab-damping/mass-spring-damper.m" download>Download the MATLAB script (.m)</a>. The script uses Symbolic Math Toolbox.</p>
