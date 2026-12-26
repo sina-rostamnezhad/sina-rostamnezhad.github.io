@@ -3,14 +3,25 @@
 <title>Projects | Sina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=status"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body><div class="wrap">
+<link rel="stylesheet" href="css/style.css?v=cards"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body><div class="wrap">
 <nav><a class="name" href="index.html">Home</a>
 <a href="projects.html" aria-current="page">Projects</a>
 <a href="index.html#education">Education</a>
 <a href="about.html">About</a>
 <a href="resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
 <h1>Projects</h1>
-<ul class="list">
-<li><a class="title" href="projects/fluids-obstruction.html">Cylindrical obstruction for a fluids experiment</a> <span class="status status-in-progress">In progress</span><p class="meta">Started <time datetime="2026-10">October 2026</time></p><p>I designed a cylinder in Fusion 360 to create a wake upstream of a hydrofoil and checked the fit with a small PLA prototype.</p></li>
-<li><a class="title" href="projects/matlab-damping.html">Damping and PD control in MATLAB</a> <span class="status status-complete">Completed</span><p class="meta"><time datetime="2026-05">Spring 2026</time></p><p>I modeled how damping changes the motion of a mass on a spring and tuned a PD controller so the simulated mass returned to equilibrium without overshooting.</p></li>
+<ul class="cards">
+<li><a class="card" href="projects/fluids-obstruction.html">
+<span class="card-media"><img src="obstruction-together.jpeg" alt="The two green pieces of the printed cylinder mini-model"></span>
+<span class="meta">Started <time datetime="2026-10">October 2026</time> <span class="status status-in-progress">In progress</span></span>
+<span class="title">Cylindrical obstruction for a fluids experiment <span class="arrow" aria-hidden="true">&#8599;</span></span>
+<span class="blurb">I designed a cylinder in Fusion 360 to create a wake upstream of a hydrofoil and checked the fit with a small PLA prototype.</span>
+</a></li>
+<li><a class="card" href="projects/matlab-damping.html">
+<span class="card-media contain"><img src="projects/matlab-damping/pd-response.png" alt="Plot comparing the controlled and uncontrolled mass-spring response"></span>
+<span class="meta"><time datetime="2026-05">Spring 2026</time> <span class="status status-complete">Completed</span></span>
+<span class="title">Damping and PD control in MATLAB <span class="arrow" aria-hidden="true">&#8599;</span></span>
+<span class="blurb">I modeled how damping changes the motion of a mass on a spring and tuned a PD controller so the simulated mass returned to equilibrium without overshooting.</span>
+</a></li>
+</ul>
 </div></body></html>
